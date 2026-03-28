@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mizna Khan — AI Creative Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#05070F;
+    --surface:#0C101E;
+    --cyan:#00E5FF;
+    --violet:#8B5CF6;
+    --magenta:#FF3CAC;
+    --white:#F0F0F5;
+    --muted:rgba(240,240,245,0.38);
+    --border:rgba(0,229,255,0.12);
+    --font-d:'Bebas Neue',sans-serif;
+    --font-s:'Cormorant Garamond',Georgia,serif;
+    --font-b:'DM Sans',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--white);font-family:var(--font-b);min-height:100vh}
+
+  /* ── NAV ── */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(5,7,15,.92);backdrop-filter:blur(14px);z-index:100}
+  .nl{font-family:var(--font-d);font-size:22px;letter-spacing:.15em;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+  .nr{display:flex;gap:32px}
+  .nr a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}
+  .nr a:hover{color:var(--cyan)}
+
+  /* ── HERO ── */
+  .hero{padding:80px 48px 64px;border-bottom:1px solid var(--border);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+  .h-eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .h-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+  .h-name{font-family:var(--font-d);font-size:clamp(64px,10vw,136px);line-height:.9;letter-spacing:.02em}
+  .h-name .c1{color:var(--white)}
+  .h-name .c2{background:linear-gradient(135deg,var(--cyan) 0%,var(--violet) 60%,var(--magenta) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .h-sub{font-family:var(--font-s);font-size:clamp(15px,2.2vw,24px);font-style:italic;font-weight:500;color:var(--muted);margin-top:24px}
+  .h-stats{display:flex;flex-direction:column;gap:28px;align-items:flex-end;min-width:160px}
+  .stat{text-align:right}
+  .stat-n{font-family:var(--font-d);font-size:38px;background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1}
+  .stat-l{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .h-bar{width:100%;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta),transparent);margin:36px 0 28px;opacity:.35}
+  .h-actions{display:flex;gap:16px;align-items:center}
+  .btn-pri{padding:13px 34px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:var(--bg);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:opacity .2s}
+  .btn-pri:hover{opacity:.85}
+  .btn-sec{padding:13px 34px;border:1px solid rgba(0,229,255,.4);color:var(--cyan);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;text-decoration:none;background:transparent;transition:background .2s}
+  .btn-sec:hover{background:rgba(0,229,255,.07)}
+
+  /* ── SECTIONS ── */
+  .sec{padding:72px 48px}
+  .sec-label{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:14px}
+  .sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+  .sec-title{font-family:var(--font-d);font-size:clamp(40px,5.5vw,78px);line-height:.92;letter-spacing:.02em;margin-bottom:44px}
+
+  /* ── ABOUT ── */
+  .about-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .about-text{font-family:var(--font-s);font-size:clamp(17px,2vw,21px);line-height:1.7;font-weight:500;color:rgba(240,240,245,.8)}
+  .about-text em{color:var(--cyan);font-style:italic}
+  .skills-heading{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:18px}
+  .skills-pills{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--border);cursor:default;transition:border-color .22s,background .22s}
+  .pill:hover{border-color:var(--cyan);background:rgba(0,229,255,.05)}
+  .pill-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+  .pill-label{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--white)}
+
+  /* ── PROJECTS ── */
+  .proj-wrap{display:grid;grid-template-columns:1fr 380px;gap:0;border:1px solid var(--border);min-height:520px}
+  .proj-stage{position:relative;overflow:hidden;background:#0a0d1a}
+  .proj-stage-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .45s}
+  .proj-stage-img.hidden{opacity:0;transform:scale(1.04)}
+  .proj-stage-img.visible{opacity:1;transform:scale(1)}
+  .proj-stage-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,7,15,.85) 0%,rgba(139,92,246,.15) 100%)}
+  .proj-stage-info{position:absolute;bottom:0;left:0;right:0;padding:28px 32px}
+  .proj-stage-num{font-family:var(--font-d);font-size:56px;line-height:1;color:rgba(255,255,255,.05);position:absolute;bottom:80px;right:28px}
+  .proj-active-tag{display:inline-block;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.3);color:var(--cyan);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;margin-bottom:10px}
+  .proj-active-title{font-family:var(--font-d);font-size:28px;letter-spacing:.05em;color:var(--white);line-height:1.1;margin-bottom:6px}
+  .proj-active-sub{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .proj-active-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(0,229,255,.3);padding-bottom:3px}
+  .proj-list{border-left:1px solid var(--border);overflow-y:auto;max-height:520px}
+  .proj-list::-webkit-scrollbar{width:3px}
+  .proj-list::-webkit-scrollbar-track{background:transparent}
+  .proj-list::-webkit-scrollbar-thumb{background:var(--border)}
+  .pl-item{padding:18px 22px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s;position:relative}
+  .pl-item:hover,.pl-item.active{background:rgba(0,229,255,.05)}
+  .pl-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--cyan),var(--violet))}
+  .pl-brand{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);margin-bottom:4px}
+  .pl-title{font-size:13px;font-weight:500;color:var(--white);line-height:1.35;margin-bottom:4px}
+  .pl-tag{font-size:10px;color:var(--muted);letter-spacing:.08em}
+  .pl-arrow{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--cyan);opacity:0;transition:opacity .2s}
+  .pl-item:hover .pl-arrow,.pl-item.active .pl-arrow{opacity:1}
+
+  /* ── CLIENTS ── */
+  .clients-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,229,255,.08)}
+  .cl-card{background:var(--surface);padding:48px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:default;transition:background .25s;position:relative;overflow:hidden;min-height:160px}
+  .cl-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+  .cl-card:hover{background:rgba(139,92,246,.07)}
+  .cl-card:hover::after{transform:scaleX(1)}
+  .cl-logo{height:36px;width:auto;max-width:140px;object-fit:contain;filter:brightness(0) invert(1);opacity:.6;transition:opacity .25s}
+  .cl-card:hover .cl-logo{opacity:1}
+  .cl-logo.tall{height:44px}
+  .cl-wordmark{font-family:var(--font-d);font-size:22px;letter-spacing:.12em;color:var(--white);opacity:.6;transition:opacity .25s}
+  .cl-card:hover .cl-wordmark{opacity:1}
+  .cl-tag-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center;transition:color .25s}
+  .cl-card:hover .cl-tag-label{color:var(--cyan)}
+
+  /* ── CONTACT ── */
+  .contact-sec{background:linear-gradient(135deg,#0A0320 0%,#0C101E 40%,#0A0320 100%);padding:80px 48px;text-align:center;border-top:1px solid var(--border);position:relative;overflow:hidden}
+  .contact-sec::before{content:'AI CREATIVE';font-family:'Bebas Neue',sans-serif;font-size:200px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:rgba(139,92,246,.04);pointer-events:none;white-space:nowrap;letter-spacing:.05em}
+  .contact-tag{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:12px}
+  .contact-title{font-family:var(--font-d);font-size:clamp(44px,7vw,96px);line-height:.9;letter-spacing:.02em;margin-bottom:16px}
+  .contact-title span{background:linear-gradient(135deg,var(--cyan),var(--violet),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .contact-sub{font-family:var(--font-s);font-size:20px;font-style:italic;color:var(--muted);margin-bottom:44px}
+  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .cl-btn{padding:14px 36px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:all .22s}
+  .cl-btn.pri{background:linear-gradient(135deg,var(--cyan),var(--violet));color:var(--bg)}
+  .cl-btn.sec{border:1px solid rgba(139,92,246,.5);color:var(--violet)}
+  .cl-btn.sec:hover{background:rgba(139,92,246,.1)}
+
+  /* ── FOOTER ── */
+  footer{display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+  .f-name{font-family:var(--font-d);font-size:20px;letter-spacing:.1em;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .f-copy{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px){
+    nav{padding:16px 24px}
+    .nr{gap:18px}
+    .hero{padding:48px 24px 40px}
+    .hero-grid{grid-template-columns:1fr;gap:24px}
+    .h-stats{flex-direction:row;align-items:flex-start}
+    .stat{text-align:left}
+    .sec{padding:48px 24px}
+    .about-inner{grid-template-columns:1fr;gap:36px}
+    .proj-wrap{grid-template-columns:1fr;min-height:auto}
+    .proj-list{max-height:320px;border-left:none;border-top:1px solid var(--border)}
+    .clients-grid{grid-template-columns:repeat(2,1fr)}
+    .contact-sec{padding:56px 24px}
+    footer{padding:18px 24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nl">MK</a>
+  <div class="nr">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#clients">Clients</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="h-eyebrow"><span class="h-dot"></span> AI Creative Strategist · New Delhi</p>
+      <h1 class="h-name">
+        <span class="c1">MIZNA</span><br>
+        <span class="c2">KHAN.</span>
+      </h1>
+      <p class="h-sub">Brand Storyteller &amp; Campaign Architect</p>
+    </div>
+    <div class="h-stats">
+      <div class="stat"><span class="stat-n">10+</span><span class="stat-l">Years Experience</span></div>
+      <div class="stat"><span class="stat-n">12+</span><span class="stat-l">Projects</span></div>
+      <div class="stat"><span class="stat-n">4+</span><span class="stat-l">Major Brands</span></div>
+    </div>
+  </div>
+  <div class="h-bar"></div>
+  <div class="h-actions">
+    <a href="#work" class="btn-pri">View Work ↓</a>
+    <a href="#contact" class="btn-sec">Get In Touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <p class="sec-label">About Me</p>
+  <div class="about-inner">
+    <div>
+      <h2 class="sec-title">The<br>Creative<br>Mind.</h2>
+      <p class="about-text">I craft <em>stories that move people</em> — at the intersection of human creativity and AI-led strategy. From Samsung to Honda, I build campaigns that don't just speak; they <em>resonate</em>, convert, and endure.</p>
+    </div>
+    <div>
+      <p class="skills-heading">What I do</p>
+      <div class="skills-pills">
+        <div class="pill"><span class="pill-dot" style="background:var(--cyan)"></span><span class="pill-label">AI Strategy</span></div>
+        <div class="pill"><span class="pill-dot" style="background:var(--violet)"></span><span class="pill-label">Copywriting</span></div>
+        <div class="pill"><span class="pill-dot" style="background:var(--magenta)"></span><span class="pill-label">Campaign Design</span></div>
+        <div class="pill"><span class="pill-dot" style="background:var(--cyan)"></span><span class="pill-label">Brand Narrative</span></div>
+        <div class="pill"><span class="pill-dot" style="background:var(--violet)"></span><span class="pill-label">Script Writing</span></div>
+        <div class="pill"><span class="pill-dot" style="background:var(--magenta)"></span><span class="pill-label">UI / UX</span></div>
+        <div class="pill"><span class="pill-dot" style="background:var(--cyan)"></span><span class="pill-label">360° Campaigns</span></div>
+        <div class="pill"><span class="pill-dot" style="background:var(--violet)"></span><span class="pill-label">Brand Positioning</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="work" style="padding-top:0">
+  <p class="sec-label">Selected Work</p>
+  <h2 class="sec-title">Projects.</h2>
+  <div class="proj-wrap">
+    <div class="proj-stage">
+      <img class="proj-stage-img visible" id="stage-img"
+        src="https://mir-s3-cdn-cf.behance.net/projects/404/c0040f221026015.Y3JvcCw3NjgsNjAxLDM4LDY4.png" alt="">
+      <div class="proj-stage-overlay"></div>
+      <span class="proj-stage-num" id="stage-num">01</span>
+      <div class="proj-stage-info">
+        <span class="proj-active-tag" id="stage-tag">Samsung · Educator Initiative</span>
+        <p class="proj-active-title" id="stage-title">Galaxy Empowered</p>
+        <p class="proj-active-sub" id="stage-sub">Campaign Strategy · Brand Film</p>
+        <a href="https://www.behance.net/gallery/221026015/" class="proj-active-link" id="stage-link" target="_blank">View on Behance →</a>
+      </div>
+    </div>
+    <div class="proj-list" id="proj-list"></div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="sec" id="clients" style="padding-top:0;margin-top:72px">
+  <p class="sec-label">Brands I've Worked With</p>
+  <h2 class="sec-title">Clients.</h2>
+  <div class="clients-grid">
+
+    <div class="cl-card">
+      <img class="cl-logo"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Samsung_Logo.svg/400px-Samsung_Logo.svg.png"
+        alt="Samsung"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="cl-wordmark" style="display:none">SAMSUNG</span>
+      <span class="cl-tag-label">Electronics · Campaigns</span>
+    </div>
+
+    <div class="cl-card">
+      <img class="cl-logo tall"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Honda.svg/200px-Honda.svg.png"
+        alt="Honda"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="cl-wordmark" style="display:none">HONDA</span>
+      <span class="cl-tag-label">Automotive · Brand Films</span>
+    </div>
+
+    <div class="cl-card">
+      <img class="cl-logo"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Maruti_Suzuki_logo.svg/400px-Maruti_Suzuki_logo.svg.png"
+        alt="Maruti Suzuki"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="cl-wordmark" style="display:none">MARUTI SUZUKI</span>
+      <span class="cl-tag-label">Automotive · Strategy</span>
+    </div>
+
+    <div class="cl-card">
+      <span class="cl-wordmark">WONDERLAND</span>
+      <span class="cl-tag-label">Retail · Festive Films</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <p class="contact-tag">Let's Connect</p>
+  <h2 class="contact-title"><span>Work<br>Together.</span></h2>
+  <p class="contact-sub">Open to brand strategy, AI-led campaigns &amp; creative projects</p>
+  <div class="contact-links">
+    <a href="https://www.behance.net/miznakhan1658b" class="cl-btn pri" target="_blank">Behance Portfolio</a>
+    <a href="mailto:hello@miznakhan.com" class="cl-btn sec">Email Me</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-name">MIZNA KHAN</span>
+  <span class="f-copy">© 2026 · All Rights Reserved</span>
+  <span class="f-copy">New Delhi, India</span>
+</footer>
+
+<script>
+  const projects = [
+    {num:"01",title:"Galaxy Empowered",tag:"Samsung · Educator Initiative",sub:"Campaign Strategy · Brand Film",img:"https://mir-s3-cdn-cf.behance.net/projects/404/c0040f221026015.Y3JvcCw3NjgsNjAxLDM4LDY4.png",url:"https://www.behance.net/gallery/221026015/"},
+    {num:"02",title:"Real Not Reel: Holi",tag:"Script · Copywriting",sub:"Festive Campaign",img:"https://mir-s3-cdn-cf.behance.net/projects/404/550bcf221027323.Y3JvcCwxMDI0LDgwMCwwLDExMQ.png",url:"https://www.behance.net/gallery/221027323/"},
+    {num:"03",title:"Wonderland's Wonderful Twist",tag:"Wonderland · Festive Film",sub:"Diwali Film Series",img:"https://mir-s3-cdn-cf.behance.net/projects/404/9b882a244465707.Y3JvcCwxMDI0LDgwMCwwLDA.png",url:"https://www.behance.net/gallery/244465707/"},
+    {num:"04",title:"UI/UX Project: Samsung",tag:"Samsung · Interface Design",sub:"Product UI/UX",img:"https://mir-s3-cdn-cf.behance.net/projects/404/17081f221025391.Y3JvcCwxMTI4LDg4MiwwLDEyNQ.png",url:"https://www.behance.net/gallery/221025391/"},
+    {num:"05",title:"Must Be A Monster",tag:"Samsung Galaxy M34",sub:"Product Launch Campaign",img:"https://mir-s3-cdn-cf.behance.net/projects/404/283a35182103933.Y3JvcCwzNDU2LDI3MDMsMCww.png",url:"https://www.behance.net/gallery/182103933/"},
+    {num:"06",title:"No Shake Cam",tag:"Samsung Members",sub:"Feature Campaign",img:"https://mir-s3-cdn-cf.behance.net/projects/404/3c5612182104205.Y3JvcCwzNDU2LDI3MDMsMCwxMTE.png",url:"https://www.behance.net/gallery/182104205/"},
+    {num:"07",title:"G-NUSMAS Comes To India",tag:"Samsung · Brand Stunt",sub:"Social Campaign",img:"https://mir-s3-cdn-cf.behance.net/projects/404/34f9e8192555687.Y3JvcCw4NjMsNjc1LDMzMSw2NjA.png",url:"https://www.behance.net/gallery/192555687/"},
+    {num:"08",title:"My City Love",tag:"Honda · Brand Campaign",sub:"Honda City Campaign",img:"https://mir-s3-cdn-cf.behance.net/projects/404/5c60ce137992181.Y3JvcCwxMDgwLDg0NCwwLDExNw.jpg",url:"https://www.behance.net/gallery/137992181/"},
+    {num:"09",title:"United With Distance",tag:"Honda · Covid-19",sub:"Purpose Campaign",img:"https://mir-s3-cdn-cf.behance.net/projects/404/a08d0f137999733.Y3JvcCw5NDAsNzM1LDAsMjU.png",url:"https://www.behance.net/gallery/137999733/"},
+    {num:"10",title:"Honda City Legacy Film",tag:"Honda · Brand Film",sub:"Heritage Storytelling",img:"https://mir-s3-cdn-cf.behance.net/projects/404/75dfe2137996035.Y3JvcCwxMDgwLDg0NCwwLDExNw.jpg",url:"https://www.behance.net/gallery/137996035/"},
+    {num:"11",title:"Samsung Summer Shopping Fest",tag:"Samsung · Ecom",sub:"Seasonal E-commerce",img:"https://mir-s3-cdn-cf.behance.net/projects/404/aa5529192558707.Y3JvcCwxMzQyLDEwNTAsMjksMA.png",url:"https://www.behance.net/gallery/192558707/"},
+    {num:"12",title:"Santa's Tag Team",tag:"Samsung · Christmas",sub:"Festive Campaign",img:"https://mir-s3-cdn-cf.behance.net/projects/404/370075220814193.Y3JvcCwxMTQ5LDg5OSwxODcsNjc3.jpg",url:"https://www.behance.net/gallery/220814193/"},
+  ];
+
+  const list = document.getElementById('proj-list');
+  const stageImg = document.getElementById('stage-img');
+  const stageNum = document.getElementById('stage-num');
+  const stageTitle = document.getElementById('stage-title');
+  const stageTag = document.getElementById('stage-tag');
+  const stageSub = document.getElementById('stage-sub');
+  const stageLink = document.getElementById('stage-link');
+  let current = 0;
+
+  projects.forEach((p, i) => {
+    const item = document.createElement('div');
+    item.className = 'pl-item' + (i === 0 ? ' active' : '');
+    item.innerHTML = `<p class="pl-brand">${p.tag}</p><p class="pl-title">${p.title}</p><p class="pl-tag">${p.sub}</p><span class="pl-arrow">→</span>`;
+    item.addEventListener('mouseenter', () => activate(i));
+    item.addEventListener('click', () => window.open(p.url, '_blank'));
+    list.appendChild(item);
+  });
+
+  function activate(i) {
+    if (i === current) return;
+    const items = list.querySelectorAll('.pl-item');
+    items[current].classList.remove('active');
+    items[i].classList.add('active');
+    current = i;
+    const p = projects[i];
+    stageImg.classList.remove('visible');
+    stageImg.classList.add('hidden');
+    setTimeout(() => {
+      stageImg.src = p.img;
+      stageTitle.textContent = p.title;
+      stageTag.textContent = p.tag;
+      stageSub.textContent = p.sub;
+      stageLink.href = p.url;
+      stageNum.textContent = p.num;
+      stageImg.classList.remove('hidden');
+      stageImg.classList.add('visible');
+    }, 220);
+  }
+</script>
+</body>
+</html>
